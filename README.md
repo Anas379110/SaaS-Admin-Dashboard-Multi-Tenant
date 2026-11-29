@@ -1,7 +1,7 @@
 # Multi-Tenant SaaS Dashboard Application
 **Multi-Tenant SaaS Dashboard Application** · Category: Full Stack
 
-> Private client work — the source code is not public.
+> The source code is not published in this repository.
 
 ## Project Overview
 SaaS platform with tenant data isolation and Azure AD SSO.

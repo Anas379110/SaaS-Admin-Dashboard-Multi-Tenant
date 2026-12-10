@@ -9,6 +9,18 @@
   <meta name="api-url" content="">
   <meta name="site-url" content="">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <script>
+    // Token handoff from the Next.js shell (/?token=<jwt>): capture before the router touches the URL.
+    (function () {
+      try {
+        var t = new URLSearchParams(window.location.search).get('token');
+        if (t) {
+          window.localStorage.setItem('saas_app_token', t);
+          window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+        }
+      } catch (e) { /* storage unavailable */ }
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>

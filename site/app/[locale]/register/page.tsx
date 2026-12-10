@@ -21,7 +21,7 @@ export default function RegisterPage() {
         token = created.token; // token now carries the tenant context
       }
       setSession({ token, name: s.user.name, email: s.user.email });
-      window.location.href = `${APP_URL}/#token=${encodeURIComponent(token)}`;
+      window.location.href = `${APP_URL}/?token=${encodeURIComponent(token)}`;
     } catch { setErr(true); setBusy(false); }
   }
   return (

@@ -7,13 +7,13 @@ export class SessionService {
   private token: string | null = null;
 
   constructor() {
-    // Token handoff from the Next.js shell: /#token=<jwt>
+    // Token handoff from the Next.js shell: /?token=<jwt> (query param; the app uses hash routing)
     if (typeof window !== 'undefined') {
-      const hash = window.location.hash;
-      const m = hash.match(/#token=([^&]+)/);
-      if (m) {
-        localStorage.setItem(KEY, decodeURIComponent(m[1]));
-        history.replaceState(null, '', window.location.pathname);
+      const q = new URLSearchParams(window.location.search);
+      const t = q.get('token');
+      if (t) {
+        localStorage.setItem(KEY, t);
+        history.replaceState(null, '', window.location.pathname + window.location.hash);
       }
       this.token = localStorage.getItem(KEY);
     }

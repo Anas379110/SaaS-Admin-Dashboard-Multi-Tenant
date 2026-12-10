@@ -16,7 +16,7 @@ export default function LoginPage() {
     try {
       const s = await api.login(email, password);
       setSession({ token: s.token, name: s.user.name, email: s.user.email });
-      window.location.href = `${APP_URL}/#token=${encodeURIComponent(s.token)}`;
+      window.location.href = `${APP_URL}/?token=${encodeURIComponent(s.token)}`;
     } catch { setErr(true); setBusy(false); }
   }
   return (

@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "CXoZYFt8hl5QklkIAM2wkXecOnemAYDn3XHzZtgidlc=",
+  "Source": "SaaS.Admin.Api",
+  "BasePath": "_content/SaaS.Admin.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

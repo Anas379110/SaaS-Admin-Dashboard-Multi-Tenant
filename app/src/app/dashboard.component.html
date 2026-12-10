@@ -1,0 +1,83 @@
+<div class="page">
+  <header class="bar">
+    <strong class="brand">SaaS Dashboard</strong>
+    <ng-container *ngIf="tenants.length">
+      <select [ngModel]="currentTenant" (ngModelChange)="switchTenant($event)" aria-label="Tenant">
+        <option *ngFor="let t of tenants" [value]="t.tenantId">{{ t.name }} ({{ t.role }})</option>
+      </select>
+    </ng-container>
+    <span class="spacer"></span>
+    <span class="who">{{ userName }}</span>
+    <button class="link" (click)="logout()">Log out</button>
+  </header>
+
+  <section class="new-tenant" *ngIf="!tenants.length">
+    <h1>Create your first workspace</h1>
+    <p>A workspace (tenant) isolates its data, members and dashboard.</p>
+    <input [(ngModel)]="newTenantName" placeholder="Workspace name">
+    <button (click)="createTenant()" [disabled]="busy">Create</button>
+  </section>
+
+  <ng-container *ngIf="tenants.length">
+    <section class="kpis">
+      <div class="kpi"><span>Total revenue</span><strong>{{ summary?.totalRevenue | number:'1.0-0' }}</strong></div>
+      <div class="kpi"><span>Records</span><strong>{{ summary?.recordCount }}</strong></div>
+      <div class="kpi"><span>Members</span><strong>{{ summary?.members }}</strong></div>
+    </section>
+
+    <section class="charts">
+      <div class="panel">
+        <h2>Revenue — last 30 days (D3.js)</h2>
+        <div #lineChart class="line"></div>
+      </div>
+      <div class="panel">
+        <h2>By category (Chart.js)</h2>
+        <div class="donut"><canvas id="catChart"></canvas></div>
+      </div>
+    </section>
+
+    <section class="row" *ngIf="canWrite">
+      <div class="panel">
+        <h2>Add revenue</h2>
+        <div class="inline">
+          <input type="number" [(ngModel)]="newRevenue.amount" placeholder="Amount" min="1">
+          <select [(ngModel)]="newRevenue.category" aria-label="Category">
+            <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+          </select>
+          <button (click)="addRevenue()">Add</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Sample data</h2>
+        <p class="muted">Load a 90-day sample revenue set into an empty workspace.</p>
+        <button (click)="loadSample()" [disabled]="busy">Load sample set</button>
+      </div>
+    </section>
+
+    <p class="err" *ngIf="error">{{ error }}</p>
+
+    <section class="row">
+      <div class="panel">
+        <h2>Members</h2>
+        <table>
+          <tr><th>Name</th><th>Email</th><th>Role</th></tr>
+          <tr *ngFor="let m of members">
+            <td>{{ m.name }}</td><td>{{ m.email }}</td>
+            <td>
+              <select *ngIf="canWrite; else ro" [ngModel]="m.role" (ngModelChange)="changeRole(m, $event)" aria-label="Role">
+                <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+              </select>
+              <ng-template #ro>{{ m.role }}</ng-template>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="panel">
+        <h2>Activity <span class="live">live via SignalR</span></h2>
+        <ul class="feed">
+          <li *ngFor="let a of activity"><span class="type">{{ a.type }}</span> {{ a.message }} <time>{{ a.createdAt | date:'MMM d, HH:mm' }}</time></li>
+        </ul>
+      </div>
+    </section>
+  </ng-container>
+</div>

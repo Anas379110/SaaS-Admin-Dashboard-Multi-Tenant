@@ -1,0 +1,58 @@
+{
+  "site": {
+    "name": "SaaS Dashboard",
+    "tagline": "Multi-tenant administration"
+  },
+  "nav": {
+    "home": "Home",
+    "login": "Log in",
+    "register": "Sign up",
+    "logout": "Log out"
+  },
+  "home": {
+    "hero": "Multi-Tenant SaaS Dashboard",
+    "sub": "An admin platform with complete per-tenant data isolation, fine-grained team permissions, real-time updates, and OpenID Connect single sign-on.",
+    "cta": "Create your account",
+    "openApp": "Open the dashboard",
+    "stack": "ASP.NET Core · PostgreSQL · SignalR · Redis Pub/Sub · OpenID Connect · Angular · D3.js · Chart.js · Docker",
+    "features": {
+      "isolation": {
+        "title": "Tenant data isolation",
+        "desc": "Every query is filtered centrally by tenant id, so data never leaks between tenants."
+      },
+      "rbac": {
+        "title": "Per-tenant permissions",
+        "desc": "Owner, Admin and Member roles managed per tenant; role changes take effect immediately."
+      },
+      "realtime": {
+        "title": "Real-time updates",
+        "desc": "Revenue and membership events reach your dashboard instantly via SignalR and the Redis event bus."
+      },
+      "sso": {
+        "title": "OIDC single sign-on",
+        "desc": "A standard OpenID Connect adapter accepts any identity provider, including Microsoft Entra ID."
+      }
+    }
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "name": "Full name",
+    "loginTitle": "Log in",
+    "registerTitle": "Create account",
+    "loginBtn": "Log in",
+    "registerBtn": "Sign up",
+    "haveAccount": "Have an account?",
+    "noAccount": "Need an account?",
+    "error": "Invalid credentials or data.",
+    "login": "Log in",
+    "register": "Sign up",
+    "tenant": "Workspace (tenant) name",
+    "createTenant": "Create workspace",
+    "tenantHint": "Create a workspace for your team after logging in."
+  },
+  "meta": {
+    "title": "Multi-Tenant SaaS Dashboard",
+    "description": "Admin platform with per-tenant data isolation, tenant-scoped RBAC, real-time SignalR updates, and OpenID Connect single sign-on."
+  }
+}

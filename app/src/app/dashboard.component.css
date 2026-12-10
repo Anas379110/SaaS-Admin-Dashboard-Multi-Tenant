@@ -1,0 +1,31 @@
+.page { max-width: 1100px; margin: 0 auto; padding: 1rem; font-family: 'Segoe UI', Tahoma, sans-serif; }
+.bar { display: flex; align-items: center; gap: .75rem; padding: .75rem 0; border-bottom: 1px solid #e2e8f0; margin-bottom: 1.25rem; }
+.brand { color: #4f46e5; font-size: 1.1rem; }
+.spacer { flex: 1; }
+.who { color: #64748b; font-size: .9rem; }
+.link { background: none; border: 0; color: #4f46e5; cursor: pointer; }
+select, input { border: 1px solid #cbd5e1; border-radius: .375rem; padding: .45rem .6rem; }
+button { background: #4f46e5; color: #fff; border: 0; border-radius: .375rem; padding: .5rem .9rem; cursor: pointer; }
+button:disabled { opacity: .5; }
+.new-tenant { text-align: center; padding: 4rem 0; display: flex; flex-direction: column; gap: .75rem; align-items: center; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1rem; }
+.kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: .5rem; padding: 1rem; display: flex; flex-direction: column; gap: .25rem; }
+.kpi span { color: #64748b; font-size: .85rem; }
+.kpi strong { font-size: 1.5rem; }
+.charts, .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.panel { background: #fff; border: 1px solid #e2e8f0; border-radius: .5rem; padding: 1rem; }
+.panel h2 { font-size: 1rem; margin: 0 0 .75rem; }
+.line { width: 100%; }
+.donut { height: 220px; }
+.inline { display: flex; gap: .5rem; }
+.muted { color: #64748b; font-size: .85rem; }
+.err { color: #dc2626; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th { text-align: start; color: #64748b; font-weight: 600; padding: .35rem .25rem; border-bottom: 1px solid #e2e8f0; }
+td { padding: .4rem .25rem; border-bottom: 1px solid #f1f5f9; }
+.feed { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow: auto; }
+.feed li { padding: .35rem 0; border-bottom: 1px solid #f1f5f9; font-size: .88rem; }
+.feed time { color: #94a3b8; font-size: .75rem; margin-inline-start: .4rem; }
+.type { background: #eef2ff; color: #4f46e5; border-radius: .25rem; padding: 0 .35rem; font-size: .75rem; }
+.live { font-size: .7rem; color: #10b981; font-weight: 400; margin-inline-start: .4rem; }
+@media (max-width: 800px) { .charts, .row, .kpis { grid-template-columns: 1fr; } }

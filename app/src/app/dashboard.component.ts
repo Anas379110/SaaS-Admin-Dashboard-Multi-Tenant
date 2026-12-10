@@ -45,10 +45,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
       this.userName = me.user.name;
       this.tenants = me.memberships;
       if (this.tenants.length === 0) return; // show create-tenant state
-      this.currentTenant = this.tenants[0].tenantId;
-      this.userRole = this.tenants[0].role;
-      await this.loadAll();
-      this.connectHub();
+      // Login tokens carry no tenant claim; switch into the first workspace to get a tenant-scoped token.
+      await this.switchTenant(this.tenants[0].tenantId);
     } catch {
       this.session.clear();
       this.router.navigate(['/login']);
